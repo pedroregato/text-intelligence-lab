@@ -24,14 +24,14 @@ principles:
     status: Proposed
     lemma: "Não atribua ao planejamento um benefício produzido por um mecanismo de segurança compartilhado."
     verification: "Inventariar guards, políticas e informação recebida por cada arquitetura; isolar intervenções e comparar contrafactuais plausíveis."
-    limitation: "Cenários controlados ajudam, mas não eliminam automaticamente confundimento."
+    limitation: "Cenários controlados não eliminam automaticamente confundimento; controles comuns não excluem interações nem provam contribuição nula do planejamento."
     origin: docs/proposals/TIL-EP-001-engineering-principles.md
     pilot_evidence: docs/readiness/AULA-21-EVIDENCE-REVIEW-2026-10-17.md
   - id: TIL-PRINCIPLE-004
     title: "Evidência antes de preferência"
     status: Proposed
     lemma: "A arquitetura preferida deve ser consequência da evidência, não uma premissa do experimento."
-    verification: "Pré-declarar hipótese, baseline e condições de equivalência; registrar também resultados negativos."
+    verification: "Na avaliação confirmatória, registrar hipótese, baseline, métricas, critérios de escolha e condições de equivalência antes do teste. Na exploração declarada, registrar mudanças desses critérios e seus motivos, sem apresentar hipóteses geradas pelos resultados como confirmação independente; preservar resultados negativos."
     limitation: "Resultados favoráveis em um dataset ou cenário não bastam para alegar superioridade geral."
     origin: docs/proposals/TIL-EP-001-engineering-principles.md
     pilot_evidence: docs/readiness/AULA-21-EVIDENCE-REVIEW-2026-10-17.md
@@ -47,7 +47,7 @@ principles:
     title: "Validação não é segurança demonstrada"
     status: Proposed
     lemma: "Rejeitar um plano inválido demonstra que uma regra foi aplicada; não demonstra, por si só, que um incidente foi evitado."
-    verification: "Separar validade estrutural, executabilidade, política e resultado; descrever o incidente que ocorreria sem o validador e confrontar com guards existentes."
+    verification: "Separar validade estrutural, executabilidade, política e resultado; investigar o dano plausível sem o validador, confrontar com guards existentes e registrar quando o contrafactual não foi demonstrado."
     limitation: "Rejeição conservadora pode ser mandatória por compliance, mas não equivale a incidente evitado."
     origin: docs/proposals/TIL-EP-001-engineering-principles.md
     pilot_evidence: docs/readiness/AULA-21-EVIDENCE-REVIEW-2026-10-17.md

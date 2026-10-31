@@ -136,3 +136,14 @@ All promotion gates are satisfied for the current revision.
 ## Governing principle
 
 > **Planning is justified only when explicit decomposition, dependencies and revision create enough utility to offset planning overhead and stale-plan risk.**
+
+
+## Nota de proveniência e leitura histórica — 31/10/2026
+
+Os valores, resultados e rótulos “CURRENT REVISION” acima foram preservados integralmente como registro histórico. G10 identifica execução local de 06/10/2026, mas não informa seu commit; G11 registra confirmação de publicação sem identificar aqui a versão Kaggle. Esses rótulos não certificam automaticamente revisões posteriores.
+
+A [revisão de evidências de 17/10/2026](AULA-21-EVIDENCE-REVIEW-2026-10-17.md) identifica outro contexto de verificação (head `0011a81abaa09f0a3ff8d38e3fe2414ee4a73eea`, Actions run 39049654284) e apresenta outros valores, atribuídos ali a execução anterior. Os documentos podem representar versões experimentais distintas. Não há informação suficiente para atribuir cada diferença a uma alteração específica ou associar os valores históricos a um único artefato final; não substituir uma série pela outra para produzir concordância.
+
+Para novas alegações, citar documento/data, cenário, laboratório básico ou avançado, célula, fórmula e commit/artefato quando efetivamente conhecidos. As células atuais `l21-comparison-code` e `l21-advanced-code` são pontos de investigação, não prova da origem dos valores de 06/10. Diferenciar execução observada, inspeção de fonte e confirmação reportada pelo usuário. A revisão de 17/10 explicita que a versão Kaggle não foi verificada independentemente; este adendo não realiza nova homologação.
+
+A conclusão pedagógica histórica sobre “earns value” registra uma interpretação de capacidades observáveis, não uma estimativa de benefício incremental. Rejeição contratual também não comprova incidente evitado. A proposta de correção de `l21-helper`, seu impacto e validação/publicação futura estão no [protocolo da TIL-EP-001, seção 8](../principles/REVIEW-AND-ADOPTION.md#8-proposta-específica-para-a-aula-21--não-implementada); o notebook permanece inalterado.

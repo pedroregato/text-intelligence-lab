@@ -15,7 +15,7 @@ Os princípios **001 e 004** podem se sobrepor (preferência prévia e justifica
 
 ## 2. Como avaliar uma aplicação
 
-Cada alegação de conformidade deve preencher a ficha abaixo:
+Para revisão formal de um princípio, usar os campos abaixo. Aplicações didáticas ou decisões simples podem ser justificadas em um parágrafo, conforme o [template mínimo](DECISION-TEMPLATE.md), desde que decisão, evidência, limites e contestação sejam identificáveis. O aluno não precisa conhecer o processo editorial para realizar o Decision Lab.
 
 | Campo | Pergunta | Exemplo Aula 21 |
 |---|---|---|
@@ -41,6 +41,10 @@ Cada alegação de conformidade deve preencher a ficha abaixo:
 
 Uma observação pode ser verdadeira sem identificar seu mecanismo causal. “Sem evidência de benefício” não significa “evidência de ausência universal de benefício”.
 
+Na avaliação confirmatória, hipótese, alternativas, métricas e critérios de escolha são registrados antes do teste. Exploração pode alterar esses elementos, mas precisa declarar alterações, motivos e hipóteses geradas após observar dados. Uma confirmação posterior exige avaliação independente com critérios prévios; não basta reanalisar os mesmos resultados.
+
+Controles comuns não identificam sozinhos todos os efeitos causais. Planejamento e guard podem interagir; uma comparação controlada apropriada pode estimar o efeito do conjunto sob as condições testadas. Alegar efeito isolado exige comparação que o discrimine. Um trace, isoladamente, não elimina explicações alternativas.
+
 ## 3. Desafio adversarial obrigatório
 
 Antes de qualificar um princípio como Reviewed, um revisor deve tentar encontrar pelo menos:
@@ -65,6 +69,17 @@ O teste adversarial não serve para “derrubar” qualquer lema: serve para def
 
 **Não promover status exclusivamente por PASS de CI, execução Kaggle, quantidade de exemplos ou aprovação de um único notebook.** O primeiro PR continua Draft enquanto os comentários humanos não forem resolvidos.
 
+### Responsabilidade e registro mínimo
+
+O mantenedor do projeto identifica no PR um responsável editorial pela proposta; se acumular esse papel, registra a acumulação. O responsável reúne revisão técnica e pedagógica humana, responde aos contrapontos e registra a decisão do mantenedor, sem exigir novo comitê. Divergências ficam registradas com argumentos e pendências; enquanto houver objeção material não resolvida, a adoção fica suspensa.
+
+Usar o PR ou uma seção do documento existente para registrar: ID e versão/commit revisado, responsável editorial, revisores e papéis, fontes, contraponto, resultado da rubrica, decisão, justificativa, pendências e escopo. Identificar pessoas reais quando a revisão ocorrer; este protocolo não declara uma revisão concluída.
+
+- **Devolver:** solicitar correção delimitada quando faltar clareza, evidência rastreável ou contraponto; indicar condição de reapresentação.
+- **Rejeitar:** registrar motivo quando a proposta contrariar evidência conhecida, depender de inferência indevida ou não apresentar aplicação defensável após contestação. Preservar ID e histórico; rejeição é decisão editorial, não promoção de status nem exclusão do registro.
+- **Reviewed:** registra revisão técnica e pedagógica concluída, com conclusão e ressalvas identificadas; não significa adoção ou aprovação sem ressalvas. Pendências materiais impedem adoção.
+- **Adopted:** exige decisão explícita do mantenedor, com escopo e versão, após satisfazer o gate.
+
 ## 5. Rubrica de revisão proposta
 
 Pontuar cada dimensão como `Pass`, `Needs work` ou `Not applicable`, com justificativa (sem score total mágico):
@@ -78,7 +93,7 @@ Pontuar cada dimensão como `Pass`, `Needs work` ou `Not applicable`, com justif
 7. **Convivência:** não duplica conceitos do glossário, ADRs ou do contrato pedagógico?
 8. **Qualidade curricular:** melhora a capacidade de julgar, não apenas memorizar slogans?
 
-**Gate de adoção:** todas as dimensões aplicáveis precisam estar `Pass` com evidência e revisão humana; qualquer `Needs work` impede adoção até resolução ou exceção formalmente aprovada. O gate é proposta, não regra já vigente.
+**Gate de adoção:** todas as dimensões aplicáveis precisam estar `Pass` com evidência e revisão humana; qualquer `Needs work` impede adoção até resolução. O mantenedor pode aprovar exceção apenas para forma, extensão documental ou procedimento proporcional ao risco, registrando motivo, escopo, risco residual, responsável e condição de reavaliação. A exceção ajusta apenas o procedimento ou a forma de apresentar evidência; exige reavaliação da dimensão afetada e não autoriza adoção enquanto persistir `Needs work`. Não pode dispensar fidelidade do lema, veracidade, rastreabilidade mínima, distinção causal, revisão humana ou justificativa pedagógica. O gate é proposta, não regra já vigente.
 
 ## 6. Cuidado metodológico na Aula 21
 
@@ -87,3 +102,14 @@ Aula 21 é **caso de aplicação**, não validação universal dos oito princíp
 ## 7. Próxima decisão humana
 
 Ao revisar o PR, verificar se a rubrica está proporcional para um curso educacional, se a ficha é suficientemente objetiva e se há motivos para fundir conceitos sobrepostos. Manter os lemas preservados mesmo que a organização evolua. Somente após aceite registrar `Reviewed`, e **Adopted** exige decisão específica.
+
+
+## 8. Proposta específica para a Aula 21 — não implementada
+
+**Alvo:** célula `l21-helper` do notebook canônico da Aula 21, solução `q21_arch`. A frase atual “D requer planning governado e forte supervisão humana” associa alto risco à necessidade de planning sem demonstrar esse requisito. A indicação de C também pode induzir escolha automática de replanning. Esta implementação documental não altera o notebook nem seu status de publicação.
+
+**Texto proposto para a solução completa:** “A pode favorecer workflow ou reactive simples. Em B, dependências conhecidas podem ser atendidas por workflow determinístico ou plano explícito, conforme variabilidade e necessidade de inspeção. Em C, revalidar o estado é necessário; replanning só se justifica se a recuperação estruturada acrescentar benefício. Em D, alto risco exige autorização, controles de execução e supervisão proporcionais ao risco; workflow, reactive ou planning devem ser comparados pelos requisitos, evidências, custos e limites. Nenhum desses casos determina uma arquitetura apenas pelo rótulo.”
+
+**Impacto:** modifica orientação pedagógica, sem pretender alterar algoritmos, cenários, lemas ou resultados históricos. A existência de planos e traces demonstra capacidade; sua utilidade depende da finalidade. A correção deve ser revisada junto de perguntas e respostas relacionadas, evitando criar outra regra universal.
+
+**Estratégia posterior de validação e publicação:** em mudança própria, com escopo aprovado, registrar commit e diff da célula; revisar tecnicamente e pela perspectiva do aluno; executar validação de JSON/cell IDs, regressões e execução headless completa em artefato separado. Antes de publicar, apresentar impacto e obter autorização de publicação. No Kaggle, preservar Internet OFF, GPU OFF e ausência de APIs/efeitos externos; verificar Run All, saídas e interação da solução. Registrar URL e número efetivos da versão, commit correspondente e revisão humana dos resultados antes de atualizar readiness. Nenhuma execução ou publicação futura é declarada concluída aqui.

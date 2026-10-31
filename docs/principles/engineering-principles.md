@@ -60,7 +60,7 @@ Os lemas abaixo são **transcrições literais da especificação**; exemplos, c
 
 **Contraexemplo ou condição de contorno:** Quando planejador efetivamente antecipa conflito antes de qualquer guard, pode haver ganho causal mensurável, exigindo experimento que isole esse efeito.
 
-**Limitação:** Cenários controlados ajudam, mas não eliminam automaticamente confundimento.
+**Limitação:** Cenários controlados ajudam, mas não eliminam automaticamente confundimento. Um guard comum impede atribuição exclusiva automática ao planejamento, mas não prova contribuição nula: mecanismos podem interagir ou alterar a exposição ao risco. Traces documentam eventos instrumentados; a atribuição causal exige comparação apropriada, com intervenções ou contrafactuais e limites explícitos.
 
 **Proveniência:** TIL-EP-001 §2; [Aula 21 — revisão de evidências](../readiness/AULA-21-EVIDENCE-REVIEW-2026-10-17.md), quando aplicável.
 
@@ -72,9 +72,9 @@ Os lemas abaixo são **transcrições literais da especificação**; exemplos, c
 
 **Falha evitada:** Desenhar cenário para provar que a tecnologia mais avançada vence.
 
-**Critério verificável:** Pré-declarar hipótese, baseline e condições de equivalência; registrar também resultados negativos.
+**Critério verificável:** Na avaliação confirmatória, registrar hipótese, baseline, métricas, critérios de escolha e condições de equivalência antes do teste. Na exploração declarada, registrar mudanças desses critérios e seus motivos, sem apresentar hipóteses geradas pelos resultados como confirmação independente; preservar resultados negativos.
 
-**Teste de aplicação (auditável):** Conferir se critérios de escolha e alternativas estavam definidos antes da interpretação, e se resultados desfavoráveis permanecem no relatório. **Não conformidade:** ocultar cenários em que a solução preferida perde.
+**Teste de aplicação (auditável):** Conferir o registro anterior ao teste confirmatório ou, na exploração, a identificação das mudanças e da origem das hipóteses; verificar se resultados desfavoráveis permanecem no relatório. **Não conformidade:** ocultar cenários desfavoráveis ou apresentar uma escolha posterior à observação dos dados como pré-declarada. Uma hipótese exploratória requer avaliação independente, com critérios prévios, para ser apresentada como confirmada.
 
 **Exemplo:** Aula 21 mantém em evidência a ausência de ganho em tarefas simples.
 
@@ -112,7 +112,7 @@ Os lemas abaixo são **transcrições literais da especificação**; exemplos, c
 
 **Falha evitada:** Confundir violação contratual com falha operacional contrafactual.
 
-**Critério verificável:** Separar validade estrutural, executabilidade, política e resultado; descrever o incidente que ocorreria sem o validador e confrontar com guards existentes.
+**Critério verificável:** Separar validade estrutural, executabilidade, política e resultado; investigar o dano plausível sem o validador, confrontar com guards existentes e registrar quando o contrafactual não foi demonstrado.
 
 **Teste de aplicação (auditável):** Distinguir contrato violado, execução factível, política aplicável e contrafactual do dano. **Não conformidade:** chamar uma rejeição contratual de incidente evitado sem traço ou experimento que demonstre esse risco.
 

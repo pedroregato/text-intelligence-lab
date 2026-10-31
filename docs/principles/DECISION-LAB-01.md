@@ -2,7 +2,9 @@
 
 **Estado:** piloto pedagógico proposto · **Modalidade:** exercício de interpretação e decisão, sem código obrigatório.  
 **Objetivo:** usar os princípios do TIL para justificar uma arquitetura, contestar a própria escolha e identificar evidências ausentes.  
-**Pré-requisitos:** [catálogo de princípios](engineering-principles.md) e [protocolo de revisão](REVIEW-AND-ADOPTION.md).
+**Pré-requisitos:** saber interpretar métricas de classificação. O exercício é autocontido; o [catálogo de princípios](engineering-principles.md) é consulta de apoio, e a governança editorial não é leitura obrigatória.
+
+**Guia curto:** comparar com baseline; exigir benefício incremental proporcional ao custo; distinguir resultado de mecanismo; aceitar não ganho e revisar a escolha sob nova evidência; manter autorização e controles em qualquer arquitetura. Na cópia Kaggle, registrar a resposta em Markdown antes de revelar cada referência; não são necessárias instalações ou leitura de YAML.
 
 > **Regra pedagógica:** escolha uma decisão, não um slogan. É legítimo recomendar um experimento adicional, uma solução simples ou suspender uma implantação.
 
@@ -25,6 +27,8 @@ A equipe apresenta o seguinte **quadro hipotético criado apenas para esta ativi
 | Violações de autorização registradas no teste | 0 | 0 | 0 |
 
 **Restrições informadas:** os documentos podem incluir dados pessoais; não existe validação de campo independente, estimativa de custo de revisão humana, intervalo de confiança para as diferenças de F1, nem evidência de que o agente resolve exceções melhor que A/B. A avaliação foi feita apenas com registros históricos, sem monitoramento de drift.
+
+**Comparabilidade da rodada 1:** os números fornecidos não esclarecem se a F1 foi calculada antes ou depois da revisão humana, se os mesmos documentos foram avaliados e se limiares e protocolo humano são equivalentes. Trate isso como informação ausente, não como equivalência comprovada. Menos encaminhamentos podem refletir melhor modelo, limiar diferente ou confiança mal calibrada; não demonstram economia líquida. Revisão humana comum não explica automaticamente diferenças de F1, nem prova sua causa. Traces e resumos também não isolam efeitos causais.
 
 **Solicitação da gestão:** “Recomende uma arquitetura para piloto e diga se já podemos automatizar toda a operação.”
 
@@ -60,7 +64,39 @@ Antes de concluir, critique sua própria recomendação usando duas mudanças hi
 
 Explique **se** e **por que** sua decisão mudaria. Não presuma que rastreabilidade exige LLM ou agente: workflows tradicionais também podem fornecê-la.
 
-## 4. Rubrica formativa
+## 4. Segunda rodada — novas evidências fictícias
+
+Registre a decisão da primeira rodada antes de prosseguir. **Todos os dados, intervalos e requisitos abaixo são inventados para ensino, não resultados do TIL.** Esta rodada descreve outra avaliação; não corrige nem substitui a tabela anterior. X e Y continuam mudanças independentes; não as acumule automaticamente aqui.
+
+No cenário fictício, um avaliador independente usa os mesmos 2.000 documentos de um período posterior, com rótulos adjudicados e sem sobreposição com treino/ajuste. A classe crítica contém 400 documentos. Modelos, limiares e critérios foram fixados antes desta avaliação confirmatória. A/B/C usam o mesmo protocolo de revisão humana e política de autorização; os custos incluem encaminhamento e retrabalho humano. A F1 e o recall são **anteriores** à revisão humana. O custo e a latência representam o fluxo completo no protocolo descrito, mas ainda são proxies fictícios.
+
+| Indicador fictício da nova avaliação | A | B | C |
+|---|---:|---:|---:|
+| Macro-F1 antes da revisão humana | 0,87 | 0,92 | 0,92 |
+| Recall da classe crítica antes da revisão | 0,84 | 0,95 | 0,95 |
+| Custo total relativo por 1.000 documentos, incluindo revisão e retrabalho | 4,0 | 3,6 | 5,8 |
+| Latência p95 do fluxo completo, em segundos | 2,0 | 3,0 | 8,0 |
+| Exceções resolvidas corretamente sem encaminhamento humano, em 200 casos comuns às alternativas | 80 | 90 | 150 |
+
+Intervalos de 95% fictícios para diferenças pareadas de recall na classe crítica: B − A = +0,11 [0,07; 0,15]; C − B = 0,00 [−0,02; 0,02]. Não foram fornecidos intervalos para F1, custos, latência ou resolução de exceções. Não infira significância dessas diferenças nem equivalência entre B e C. As comparações são entre sistemas completos: o ganho não identifica isoladamente o efeito de Transformer, agente ou ferramenta. Para isso seria preciso comparar componentes e suas interações sob intervenções apropriadas.
+
+**Requisitos fictícios para o piloto:** recall pontual da classe crítica de pelo menos 0,93 nesta avaliação, custo total relativo até 4,5 e p95 até 4 segundos; revisão humana e controles de autorização permanecem obrigatórios. Esses limiares selecionam candidatos ao piloto, não autorizam produção ou automação integral. Privacidade, calibração, drift e custos de implantação/manutenção ainda precisam ser avaliados. Não há ensaio discriminativo de segurança informado.
+
+1. Reavalie sua decisão: qual alternativa atende aos requisitos fornecidos? O ganho relevante justifica o custo e o risco adicionais para um piloto supervisionado? Que pendência pode impedir até esse piloto?
+2. Se o limite de latência cair para 2,5 segundos, alguma opção atende a todos os requisitos? Justifique adiar ou redesenhar a solução, sem ignorar uma restrição para escolher uma tecnologia.
+3. Em outro contexto, com custo permitido até 6,0, p95 até 9 segundos e necessidade de pelo menos 140 exceções corretamente resolvidas em 200, C se torna candidata? Que evidência falta e que workflow mais simples deveria ser comparado?
+4. Diga qual nova evidência mudou (ou não) sua recomendação, sua condição de reversão e o teste que separaria o efeito do classificador daquele das ferramentas ou da revisão humana.
+
+<details>
+<summary>Referência da segunda rodada — abrir após registrar sua revisão</summary>
+
+B é candidata plausível ao piloto sob os requisitos iniciais: é a única das três com recall, custo e p95 pontuais dentro dos limites. Isso não obriga sua adoção: uma restrição de privacidade, custo de implantação ou incerteza relevante pode justificar adiar. A falha de A no recall impede aprová-la como está, mas permite investigar ajustes e nova avaliação. C não atende custo/latência iniciais, apesar da vantagem descritiva nas exceções.
+
+Com p95 máximo de 2,5 segundos, nenhuma opção atende simultaneamente aos requisitos: A falha no recall e B/C na latência. No contexto alternativo de exceções, C passa a ser candidata pelos valores pontuais, sem prova causal do mecanismo nem autorização de implantação. Comparar uma solução com roteamento determinístico e avaliar incerteza, privacidade, segurança e manutenção pode mudar essa escolha. Escolher, suspender ou redesenhar são respostas válidas quando respeitam os requisitos e justificam as lacunas.
+
+</details>
+
+## 5. Rubrica formativa
 
 Avalie cada critério como `Atendeu`, `Parcial` ou `Ainda não`, acompanhando uma justificativa. A atividade **não** exige que todos escolham a mesma arquitetura.
 
@@ -72,9 +108,10 @@ Avalie cada critério como `Atendeu`, `Parcial` ou `Ainda não`, acompanhando um
 | Utility | Considera qualidade, custo, latência, intervenção humana e risco |
 | Segurança/governança | Não conclui segurança a partir de zero violações sem teste sensível |
 | Contestabilidade | Explicita o experimento que poderia refutar a escolha |
+| Revisão sob evidência | Reavalia a decisão na segunda rodada e admite complexidade justificada ou ausência de opção viável, sem preferência por marca |
 | Comunicação | Entrega recomendação **condicional** e defensável à gestão |
 
-### Respostas de referência — consultar somente após sua tentativa
+### Respostas de referência da primeira rodada — consultar após sua tentativa
 
 <details>
 <summary>Exibir uma possível análise (não é o único gabarito)</summary>
@@ -95,9 +132,11 @@ Avalie cada critério como `Atendeu`, `Parcial` ou `Ainda não`, acompanhando um
 
 </details>
 
-## 5. Nota ao instrutor — validação pedagógica
+## 6. Nota ao instrutor — validação pedagógica
 
 Este é um **exercício de desenho curricular**, ainda não testado com alunos. Para sua homologação, pedir que ao menos um estudante ou revisor produza decisão independente **antes** de ler a resposta de referência; inspecionar justificativa, confundimento, custo e condição de reversão. Ajustar a atividade se ela induzir escolha por marca de tecnologia ou respostas de memorização.
+
+Na tentativa independente, apresentar as rodadas em sequência, ocultando as referências até o registro das respostas; avaliar comparabilidade, revisão da escolha e o caso em que nenhuma opção atende. Registrar versão do exercício, resposta anterior ao gabarito, dificuldades e ajustes no PR existente. A tentativa ainda está pendente; um participante pode revelar problemas de compreensão, mas não demonstra eficácia pedagógica generalizável.
 
 **Gatilho para atualização:** se alunos acertam a alternativa por eliminação mas não conseguem defender o contrafactual, o exercício ainda não demonstra julgamento de engenharia.
 

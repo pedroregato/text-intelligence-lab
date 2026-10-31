@@ -62,3 +62,12 @@ Esses números constam da revisão executada da Aula 21 e são **unidades didát
 | 008 | Validar estado e autorização antes de publicação | Atendido na simulação, não extrapolável para produção |
 
 **Juízo de revisão:** a ficha ilustra como aplicar o framework; **não** equivale à adoção formal dos princípios ou à aprovação de uma arquitetura empresarial.
+
+
+## Proveniência da série numérica e limites de leitura
+
+A tabela acima transcreve a série publicada na revisão de evidências de 17/10/2026. Esse registro identifica head `0011a81abaa09f0a3ff8d38e3fe2414ee4a73eea` e Actions run 39049654284 para seus gates, mas atribui os números a execução anterior sem identificar o artefato exato. A tabela não é uma nova execução nem comprovação independente das saídas desse run.
+
+O [readiness gate](../readiness/aula-21-readiness-gate.md) conserva outra série, associada ali à execução local de 06/10/2026, sem commit informado. Os registros podem representar versões experimentais distintas; não foram harmonizados artificialmente. Consultar os adendos de proveniência dos dois documentos. Na fonte atual, `l21-comparison-code` contém a comparação básica; sua inspeção não recupera a identidade de artefatos históricos. Publicação Kaggle reportada e execução independentemente inspecionada continuam níveis distintos de evidência.
+
+O guard comum impede creditar segurança exclusivamente ao replanning neste caso; não demonstra que mecanismos nunca interajam ou que planning não tenha efeito em outro desenho. A ficha não substitui uma comparação causal discriminativa.
