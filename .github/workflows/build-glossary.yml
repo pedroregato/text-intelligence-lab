@@ -6,6 +6,8 @@ on:
       - 'docs/glossary/glossary.yaml'
       - 'docs/glossary/glossary.extensions.yaml'
       - 'docs/glossary/build_glossary.py'
+      - 'docs/glossary/web_template.html'
+      - 'course/navigation.json'
       - '.github/workflows/build-glossary.yml'
   workflow_dispatch:
 
@@ -70,6 +72,23 @@ jobs:
             }
           done
           echo 'Lesson 18 glossary coverage: OK'
+          for term in \
+            '## Holdout' \
+            '## Intervalo de confiança' \
+            '## Calibração de confiança' \
+            '## Drift' \
+            '## Latência p95' \
+            '## Revisão humana' \
+            '## Trilha auditável' \
+            '## Atribuição causal' \
+            '## Estudo de ablação'
+          do
+            grep -Fq "$term" "$glossary" || {
+              echo "Missing Decision Lab 01 glossary term: $term"
+              exit 1
+            }
+          done
+          echo 'Decision Lab 01 glossary coverage: OK'
 
       - name: Commit generated glossary views
         run: |

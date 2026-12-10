@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIL Interactive Glossary</title>
+<!-- Gerado por docs/glossary/build_glossary.py a partir de web_template.html. Não edite index.html diretamente. -->
+<style>
+:root { font-family: Inter, system-ui, sans-serif; color:#17202a; background:#f7f8fa; }
+* { box-sizing:border-box; }
+body { margin:0; }
+header { padding:24px 22px 16px; background:#fff; border-bottom:1px solid #e5e7eb; position:sticky; top:0; z-index:2; }
+.wrap, main { max-width:1100px; margin:auto; }
+h1 { margin:0 0 6px; }
+.sub { color:#667085; margin:0; }
+.controls { display:grid; grid-template-columns:1fr auto auto auto auto; gap:10px; margin-top:16px; }
+.searchbox { position:relative; }
+.searchbox input { width:100%; padding-right:34px; }
+#clear { position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:none; padding:4px 8px; color:#667085; display:none; }
+input, select, button { font:inherit; border:1px solid #d8dde5; border-radius:10px; padding:10px 12px; background:#fff; }
+button { cursor:pointer; }
+.letters { display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; }
+.letters button { padding:3px 8px; font-size:13px; border-radius:6px; }
+.letters button.on { background:#17202a; color:#fff; border-color:#17202a; }
+main { padding:20px 22px 50px; }
+#count { color:#667085; margin-bottom:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.card { background:#fff; border:1px solid #e4e7ec; border-radius:14px; padding:18px; scroll-margin-top:200px; }
+.card:target { outline:2px solid #2e6bd8; }
+.term { font-size:20px; font-weight:700; }
+.alt { font-size:13px; color:#667085; margin:2px 0 10px; }
+.badge { display:inline-block; font-size:12px; background:#eef2f6; border-radius:999px; padding:3px 8px; margin:0 4px 4px 0; color:inherit; text-decoration:none; }
+a.badge:hover { background:#dfe6ee; }
+.badge.src { background:#fff4e0; }
+.label { font-weight:700; margin-top:12px; font-size:13px; }
+.text { line-height:1.5; color:#344054; }
+.related a { margin-right:8px; text-decoration:none; }
+mark { background:#ffe58a; padding:0 1px; border-radius:2px; }
+.empty { color:#667085; padding:30px 0; }
+@media(max-width:800px){ .controls{grid-template-columns:1fr 1fr;} .searchbox{grid-column:1/-1;} }
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1 id="title">TIL Interactive Glossary</h1>
+<p class="sub" id="subtitle">Glossário vivo bilíngue do Text Intelligence Lab</p>
+<div class="controls">
+<div class="searchbox">
+<input id="search" type="search" autocomplete="off" placeholder="Buscar conceito, definição ou exemplo... (atalho: /)">
+<button id="clear" type="button" aria-label="Limpar">✕</button>
+</div>
+<select id="category"><option value="">Todas as categorias</option></select>
+<select id="lesson"><option value="">Todas as aulas</option></select>
+<select id="source"><option value="">Todas as origens</option></select>
+<button id="lang" type="button">EN</button>
+</div>
+<div class="letters" id="letters"></div>
+</div>
+</header>
+<main>
+<div id="count"></div>
+<div id="cards" class="grid"></div>
+</main>
+<script>
+const terms = __TERMS__;
+const categories = __CATEGORIES__;
+const lessons = __LESSONS__;
+let lang = "pt-BR";
+let letter = "";
+
+const $ = function(id){ return document.getElementById(id); };
+const search = $("search"), category = $("category"), lesson = $("lesson"), source = $("source");
+const langButton = $("lang"), cards = $("cards"), count = $("count"), clearButton = $("clear"), letters = $("letters");
+
+const T = {
+  "pt-BR": { placeholder:"Buscar conceito, definição ou exemplo... (atalho: /)", allCat:"Todas as categorias", allLesson:"Todas as aulas",
+    allSource:"Todas as origens", lesson:"Aula ", def:"Definição", til:"No TIL", ex:"Exemplo", rel:"Relacionados", src:"Aparece em",
+    count:function(n){ return n + " conceito(s)"; }, empty:"Nenhum conceito encontrado. Tente outra palavra ou limpe os filtros.",
+    sub:"Glossário vivo bilíngue do Text Intelligence Lab", all:"Todas", kaggle:"Kaggle" },
+  "en": { placeholder:"Search concept, definition, or example... (shortcut: /)", allCat:"All categories", allLesson:"All lessons",
+    allSource:"All sources", lesson:"Lesson ", def:"Definition", til:"In TIL", ex:"Example", rel:"Related", src:"Appears in",
+    count:function(n){ return n + " concept(s)"; }, empty:"No concept found. Try another word or clear the filters.",
+    sub:"Bilingual living glossary of the Text Intelligence Lab", all:"All", kaggle:"Kaggle" }
+};
+
+// Accent- and case-insensitive normalization, keeping a map back to original positions for highlighting.
+function fold(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function highlight(text, words){
+  text = String(text);
+  if(!words.length) return escapeHtml(text);
+  // Build folded string with index map to the original text.
+  let folded = "", map = [];
+  for(let i=0;i<text.length;i++){
+    const f = fold(text[i]);
+    for(let k=0;k<f.length;k++){ folded += f[k]; map.push(i); }
+  }
+  const marks = new Array(text.length).fill(false);
+  words.forEach(function(w){
+    let from = 0, idx;
+    while(w && (idx = folded.indexOf(w, from)) !== -1){
+      for(let j=idx;j<idx+w.length;j++){ marks[map[j]] = true; }
+      from = idx + w.length;
+    }
+  });
+  let out = "", open = false;
+  for(let i=0;i<text.length;i++){
+    if(marks[i] && !open){ out += "<mark>"; open = true; }
+    if(!marks[i] && open){ out += "</mark>"; open = false; }
+    out += escapeHtml(text[i]);
+  }
+  if(open) out += "</mark>";
+  return out;
+}
+
+function names(t){
+  const x = t[lang];
+  const alt = lang === "pt-BR" ? (x.english_term || t.en.term) : t["pt-BR"].term;
+  return { name: x.term, alt: alt };
+}
+function firstLetter(t){ return fold(t[lang].term).charAt(0).toUpperCase(); }
+
+// Pre-compute folded search text for both languages.
+terms.forEach(function(t){
+  t._hay = {};
+  ["pt-BR","en"].forEach(function(l){
+    const x = t[l];
+    t._hay[l] = {
+      name: fold([t["pt-BR"].term, t.en.term, t["pt-BR"].english_term || "", t.id].join(" ")),
+      body: fold([x.definition, x.til_context, x.example].join(" "))
+    };
+  });
+});
+
+function fillSelects(){
+  const t = T[lang];
+  category.innerHTML = '<option value="">' + t.allCat + '</option>';
+  Object.keys(categories).forEach(function(id){
+    category.insertAdjacentHTML("beforeend", '<option value="' + id + '">' + escapeHtml(categories[id][lang]) + '</option>');
+  });
+  const ids = Array.from(new Set(terms.map(function(x){ return String(x.lesson_first_seen); })));
+  ids.sort(function(a,b){ return a.localeCompare(b, undefined, {numeric:true}); });
+  lesson.innerHTML = '<option value="">' + t.allLesson + '</option>';
+  ids.forEach(function(id){
+    const title = lessons[id] ? lessons[id].title : t.lesson + id;
+    lesson.insertAdjacentHTML("beforeend", '<option value="' + id + '">' + escapeHtml(title) + '</option>');
+  });
+  const sources = Array.from(new Set([].concat.apply([], terms.map(function(x){ return x.appears_in || []; })))).sort();
+  source.innerHTML = '<option value="">' + t.allSource + '</option>';
+  sources.forEach(function(s){ source.insertAdjacentHTML("beforeend", '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>'); });
+  source.style.display = sources.length ? "" : "none";
+}
+
+function renderLetters(){
+  const present = new Set(terms.map(firstLetter));
+  letters.innerHTML = "";
+  [T[lang].all].concat(Array.from(present).sort()).forEach(function(L, i){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = L;
+    const value = i === 0 ? "" : L;
+    if(value === letter) b.className = "on";
+    b.addEventListener("click", function(){ letter = value; renderLetters(); render(); });
+    letters.appendChild(b);
+  });
+}
+
+function syncUrl(){
+  const p = new URLSearchParams();
+  if(search.value.trim()) p.set("q", search.value.trim());
+  if(category.value) p.set("cat", category.value);
+  if(lesson.value) p.set("aula", lesson.value);
+  if(source.value) p.set("origem", source.value);
+  if(lang !== "pt-BR") p.set("lang", lang);
+  const qs = p.toString();
+  history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+}
+
+function render(){
+  const t = T[lang];
+  const words = fold(search.value.trim()).split(/\s+/).filter(Boolean);
+  clearButton.style.display = search.value ? "block" : "none";
+
+  const scored = [];
+  terms.forEach(function(x){
+    if(category.value && x.category !== category.value) return;
+    if(lesson.value && String(x.lesson_first_seen) !== lesson.value) return;
+    if(source.value && (x.appears_in || []).indexOf(source.value) === -1) return;
+    if(letter && firstLetter(x) !== letter) return;
+    const h = x._hay[lang];
+    let score = 0;
+    for(const w of words){
+      if(h.name.indexOf(w) !== -1) score += 10;
+      else if(h.body.indexOf(w) !== -1) score += 1;
+      else return; // every word must match somewhere
+    }
+    if(words.length && fold(x[lang].term) === words.join(" ")) score += 100;
+    scored.push({ t:x, score:score });
+  });
+  scored.sort(function(a,b){
+    return (b.score - a.score) || fold(a.t[lang].term).localeCompare(fold(b.t[lang].term));
+  });
+
+  count.textContent = t.count(scored.length);
+  cards.innerHTML = scored.length ? "" : '<div class="empty">' + t.empty + '</div>';
+
+  scored.forEach(function(item){
+    const x = item.t, d = x[lang], n = names(x);
+    const lid = String(x.lesson_first_seen), info = lessons[lid];
+    const lessonBadge = info
+      ? '<a class="badge" href="' + info.github + '" target="_blank" rel="noopener" title="' + escapeHtml(info.title) + '">' + t.lesson + lid + ' ↗</a>' +
+        (info.kaggle ? '<a class="badge" href="' + info.kaggle + '" target="_blank" rel="noopener">' + t.kaggle + ' ↗</a>' : '')
+      : '<span class="badge">' + t.lesson + lid + '</span>';
+    const srcBadges = (x.appears_in || []).map(function(s){ return '<span class="badge src">' + t.src + ': ' + escapeHtml(s) + '</span>'; }).join("");
+    const related = (x.related || []).map(function(id){
+      const target = terms.find(function(z){ return z.id === id; });
+      return target ? '<a href="#' + id + '" data-id="' + id + '">' + escapeHtml(target[lang].term) + '</a>' : "";
+    }).join("");
+
+    const article = document.createElement("article");
+    article.className = "card";
+    article.id = x.id;
+    article.innerHTML =
+      '<div class="term">' + highlight(n.name, words) + '</div>' +
+      '<div class="alt">' + highlight(n.alt, words) + '</div>' +
+      '<span class="badge">' + escapeHtml(categories[x.category][lang]) + '</span>' + lessonBadge + srcBadges +
+      '<div class="label">' + t.def + '</div><div class="text">' + highlight(d.definition, words) + '</div>' +
+      '<div class="label">' + t.til + '</div><div class="text">' + highlight(d.til_context, words) + '</div>' +
+      '<div class="label">' + t.ex + '</div><div class="text">' + highlight(d.example, words) + '</div>' +
+      (related ? '<div class="label">' + t.rel + '</div><div class="related">' + related + '</div>' : '');
+    cards.appendChild(article);
+  });
+  syncUrl();
+}
+
+function applyLang(){
+  const t = T[lang];
+  langButton.textContent = lang === "pt-BR" ? "EN" : "PT-BR";
+  search.placeholder = t.placeholder;
+  $("subtitle").textContent = t.sub;
+  const keep = { c: category.value, l: lesson.value, s: source.value };
+  fillSelects();
+  category.value = keep.c; lesson.value = keep.l; source.value = keep.s;
+  letter = "";
+  renderLetters();
+}
+
+// Related links: show the target even when current filters hide it.
+cards.addEventListener("click", function(e){
+  const a = e.target.closest("a[data-id]");
+  if(!a) return;
+  const target = terms.find(function(z){ return z.id === a.dataset.id; });
+  if(!target) return;
+  e.preventDefault();
+  search.value = target[lang].term;
+  category.value = ""; lesson.value = ""; source.value = ""; letter = "";
+  renderLetters(); render();
+  location.hash = target.id;
+});
+
+search.addEventListener("input", function(){ letter = ""; renderLetters(); render(); });
+[category, lesson, source].forEach(function(el){ el.addEventListener("change", render); });
+clearButton.addEventListener("click", function(){ search.value = ""; search.focus(); render(); });
+langButton.addEventListener("click", function(){ lang = lang === "pt-BR" ? "en" : "pt-BR"; applyLang(); render(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "/" && document.activeElement !== search){ e.preventDefault(); search.focus(); search.select(); }
+  if(e.key === "Escape" && document.activeElement === search){ search.value = ""; render(); }
+});
+
+// Initial state from URL (?q=, cat=, aula=, origem=, lang=).
+(function init(){
+  const p = new URLSearchParams(location.search);
+  if(p.get("lang") === "en") lang = "en";
+  applyLang();
+  search.value = p.get("q") || "";
+  category.value = p.get("cat") || "";
+  lesson.value = p.get("aula") || "";
+  source.value = p.get("origem") || "";
+  render();
+  if(location.hash){ const el = document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

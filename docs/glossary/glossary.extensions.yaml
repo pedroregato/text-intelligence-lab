@@ -1735,3 +1735,363 @@ terms:
       example: The system pauses before a sensitive action, waits for human approval, and resumes from persisted state.
     related: [checkpoint, durable-execution, human-escalation]
 
+
+  # --- Termos do Decision Lab 01 (TIL-EP-001) ---
+  # Definições genéricas: não antecipam a decisão esperada no exercício.
+
+  - id: holdout
+    category: evaluation
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Holdout
+      english_term: Holdout set
+      definition: Parte dos dados separada antes do treino e do ajuste e usada apenas para estimar o desempenho em exemplos não vistos.
+      til_context: Na Aula 07, o holdout complementa a validação cruzada. No Decision Lab 01, aparece como a base de comparação entre alternativas.
+      example: Separar 20% dos documentos, não usá-los em nenhuma escolha de modelo e só no fim calcular a F1 neles.
+    en:
+      term: Holdout
+      definition: Portion of the data set aside before training and tuning and used only to estimate performance on unseen examples.
+      til_context: In Lesson 07, the holdout complements cross-validation. In Decision Lab 01, it appears as the basis for comparing alternatives.
+      example: Set aside 20% of documents, never use them for model selection, and compute F1 on them only at the end.
+    related: [train-test-split, cross-validation, data-leakage, confirmatory-evaluation]
+
+  - id: data-leakage
+    category: evaluation
+    lesson_first_seen: "05"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Vazamento de dados
+      english_term: Data leakage
+      definition: Situação em que informação dos dados de avaliação, ou do futuro, influencia o treino ou o ajuste, inflando artificialmente o desempenho medido.
+      til_context: Desde a Aula 05, a divisão treino/teste existe para evitar vazamento. No Decision Lab 01, aparece na exigência de avaliar sem sobreposição com treino/ajuste.
+      example: Escolher o threshold olhando o conjunto de teste faz a métrica de teste deixar de ser uma estimativa honesta.
+    en:
+      term: Data leakage
+      definition: Situation in which information from evaluation data, or from the future, influences training or tuning and artificially inflates measured performance.
+      til_context: Since Lesson 05, the train/test split exists to prevent leakage. In Decision Lab 01, it appears in the requirement to evaluate with no overlap with training/tuning.
+      example: Choosing the threshold by looking at the test set means the test metric is no longer an honest estimate.
+    related: [train-test-split, holdout, overfitting]
+
+  - id: label-adjudication
+    category: evaluation
+    lesson_first_seen: "01"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Adjudicação de rótulos
+      english_term: Label adjudication
+      definition: Processo em que divergências entre anotadores são resolvidas por uma regra ou por um revisor de referência, produzindo rótulos mais confiáveis para avaliação.
+      til_context: Complementa o conceito de rótulo da Aula 01. No Decision Lab 01, aparece na descrição dos rótulos da avaliação independente.
+      example: Dois anotadores discordam da categoria de um documento e um terceiro, mais experiente, define o rótulo final.
+    en:
+      term: Label adjudication
+      definition: Process in which disagreements between annotators are resolved by a rule or a reference reviewer, producing more reliable labels for evaluation.
+      til_context: It complements the label concept from Lesson 01. In Decision Lab 01, it appears in the description of the independent evaluation labels.
+      example: Two annotators disagree on a document's category and a third, more experienced one decides the final label.
+    related: [label, dataset, evidence]
+
+  - id: confirmatory-evaluation
+    category: evaluation
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Avaliação confirmatória
+      english_term: Confirmatory evaluation
+      definition: Avaliação em que modelos, limiares, métricas e critérios de decisão são fixados antes de ver os dados de teste, para testar uma hipótese em vez de explorá-la.
+      til_context: Contrasta com a fase exploratória de seleção de modelos da Aula 07. No Decision Lab 01, aparece na segunda rodada de evidências.
+      example: Registrar antes que o piloto exige recall mínimo de 0,90 e só então rodar a avaliação.
+    en:
+      term: Confirmatory evaluation
+      definition: Evaluation in which models, thresholds, metrics, and decision criteria are fixed before seeing the test data, to test a hypothesis rather than explore it.
+      til_context: It contrasts with the exploratory model-selection phase in Lesson 07. In Decision Lab 01, it appears in the second round of evidence.
+      example: Record beforehand that the pilot requires a minimum recall of 0.90 and only then run the evaluation.
+    related: [holdout, data-leakage, evidence, experiment]
+
+  - id: field-validation
+    category: evaluation
+    lesson_first_seen: "13C"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Validação de campo
+      english_term: Field validation
+      definition: Avaliação do sistema em condições reais ou próximas das reais de uso, com dados e operadores do contexto de destino, além da avaliação em registros históricos.
+      til_context: No Decision Lab 01, aparece como uma das evidências que podem existir ou não no cenário.
+      example: Rodar o classificador em paralelo à equipe por algumas semanas, sem efeito na decisão, e comparar os resultados.
+    en:
+      term: Field validation
+      definition: Evaluation of the system under real or near-real conditions of use, with data and operators from the target context, beyond evaluation on historical records.
+      til_context: In Decision Lab 01, it appears as one of the pieces of evidence that may or may not exist in the scenario.
+      example: Run the classifier in parallel with the team for a few weeks, with no effect on decisions, and compare the results.
+    related: [evidence, data-drift, confirmatory-evaluation]
+
+  - id: per-class-analysis
+    category: evaluation
+    lesson_first_seen: "06"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Análise por classe
+      english_term: Per-class analysis
+      definition: Exame das métricas separadamente para cada classe, para revelar heterogeneidades que uma média agregada pode esconder.
+      til_context: Na Aula 06, o relatório de classificação mostra precisão e recall por classe. No Decision Lab 01, aparece quando se fala em heterogeneidade por categoria.
+      example: Uma macro-F1 de 0,90 pode conviver com recall de 0,60 em uma classe rara e importante.
+    en:
+      term: Per-class analysis
+      definition: Examination of metrics separately for each class, to reveal heterogeneity that an aggregate average may hide.
+      til_context: In Lesson 06, the classification report shows precision and recall per class. In Decision Lab 01, it appears when category heterogeneity is discussed.
+      example: A macro-F1 of 0.90 can coexist with a recall of 0.60 on a rare, important class.
+    related: [macro-average, recall, precision, asymmetric-error-cost]
+
+  - id: asymmetric-error-cost
+    category: evaluation
+    lesson_first_seen: "13"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Custo assimétrico de erro
+      english_term: Asymmetric error cost
+      definition: Situação em que tipos diferentes de erro, ou erros em classes diferentes, têm consequências de tamanhos diferentes e por isso não devem pesar igual na avaliação.
+      til_context: Na Aula 13, falsos negativos e falsos positivos recebem custos diferentes. No Decision Lab 01, aparece na ideia de uma classe de maior custo de erro.
+      example: Em triagem, deixar passar um caso urgente costuma custar mais do que encaminhar um caso comum para revisão.
+    en:
+      term: Asymmetric error cost
+      definition: Situation in which different types of error, or errors on different classes, have consequences of different sizes and therefore should not weigh equally in evaluation.
+      til_context: In Lesson 13, false negatives and false positives get different costs. In Decision Lab 01, it appears in the idea of a class with a higher error cost.
+      example: In triage, missing an urgent case usually costs more than sending a routine case to review.
+    related: [false-negative, false-positive, utility-function, per-class-analysis]
+
+  - id: confidence-interval
+    category: machine-learning
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Intervalo de confiança
+      english_term: Confidence interval
+      definition: Faixa de valores calculada a partir da amostra que expressa a incerteza sobre uma estimativa, como uma métrica ou a diferença entre duas métricas.
+      til_context: Complementa a variação entre folds vista na Aula 07. No Decision Lab 01, o enunciado informa para quais diferenças há ou não intervalo.
+      example: "Em uma busca, uma diferença de precisão@5 de +0,05 com intervalo de 95% [-0,01; 0,11] é uma estimativa incerta: o intervalo inclui zero."
+    en:
+      term: Confidence interval
+      definition: Range of values computed from the sample that expresses the uncertainty of an estimate, such as a metric or the difference between two metrics.
+      til_context: It complements the variation across folds seen in Lesson 07. In Decision Lab 01, the prompt states which differences do or do not have an interval.
+      example: "In a search system, a precision@5 difference of +0.05 with a 95% interval of [-0.01; 0.11] is an uncertain estimate: the interval includes zero."
+    related: [statistical-significance, paired-comparison, cross-validation]
+
+  - id: statistical-significance
+    category: machine-learning
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Significância estatística
+      english_term: Statistical significance
+      definition: Indicação de que uma diferença observada dificilmente seria produzida só pela variação amostral, segundo um teste e um nível de erro definidos antes da análise. Não mede o tamanho nem a importância prática da diferença.
+      til_context: No Decision Lab 01, aparece como algo que não deve ser inferido quando o teste ou o intervalo não foi informado.
+      example: Uma diferença pode ser estatisticamente significativa e, ainda assim, pequena demais para justificar o custo de mudar de sistema.
+    en:
+      term: Statistical significance
+      definition: Indication that an observed difference would be unlikely to arise from sampling variation alone, under a test and error level defined before the analysis. It does not measure the size or practical importance of the difference.
+      til_context: In Decision Lab 01, it appears as something that should not be inferred when the test or interval was not reported.
+      example: A difference can be statistically significant and still too small to justify the cost of switching systems.
+    related: [confidence-interval, paired-comparison, equivalence-test]
+
+  - id: paired-comparison
+    category: machine-learning
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Comparação pareada
+      english_term: Paired comparison
+      definition: Comparação de dois sistemas avaliados nos mesmos exemplos, analisando as diferenças caso a caso, o que reduz a variação causada por exemplos diferentes.
+      til_context: No Decision Lab 01, aparece nas diferenças pareadas de recall entre alternativas.
+      example: Rodar dois classificadores nos mesmos 2.000 documentos e contar onde um acerta e o outro erra.
+    en:
+      term: Paired comparison
+      definition: Comparison of two systems evaluated on the same examples, analyzing differences case by case, which reduces variation caused by different examples.
+      til_context: In Decision Lab 01, it appears in the paired recall differences between alternatives.
+      example: Run two classifiers on the same 2,000 documents and count where one is right and the other is wrong.
+    related: [confidence-interval, statistical-significance, baseline]
+
+  - id: equivalence-test
+    category: machine-learning
+    lesson_first_seen: "07"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Teste de equivalência
+      english_term: Equivalence test
+      definition: Procedimento que verifica se a diferença entre duas alternativas fica dentro de uma margem definida antes como irrelevante. Não encontrar diferença não é o mesmo que demonstrar equivalência.
+      til_context: No Decision Lab 01, aparece no cuidado de não concluir equivalência entre alternativas sem evidência própria.
+      example: Definir que diferenças de latência menores que 100 ms são irrelevantes e verificar se o intervalo inteiro da diferença cabe nessa margem.
+    en:
+      term: Equivalence test
+      definition: Procedure that checks whether the difference between two alternatives falls within a margin defined beforehand as irrelevant. Finding no difference is not the same as demonstrating equivalence.
+      til_context: In Decision Lab 01, it appears in the caution against concluding equivalence between alternatives without its own evidence.
+      example: Decide that latency differences below 100 ms are irrelevant and check whether the whole interval of the difference fits in that margin.
+    related: [statistical-significance, confidence-interval, paired-comparison]
+
+  - id: calibration
+    category: evaluation
+    lesson_first_seen: "18"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Calibração de confiança
+      english_term: Confidence calibration
+      definition: Grau em que a confiança declarada por um modelo corresponde à frequência real de acerto. Um modelo bem calibrado com confiança 0,8 acerta cerca de 80% dessas previsões.
+      til_context: Na Aula 18, o roteamento por confiança depende de scores que façam sentido. No Decision Lab 01, aparece ao interpretar taxas de encaminhamento para revisão.
+      example: Se previsões com confiança 0,95 acertam só 70% das vezes, um limiar de 0,9 deixará passar muitos erros sem revisão.
+    en:
+      term: Confidence calibration
+      definition: Degree to which a model's stated confidence matches its actual frequency of being correct. A well-calibrated model with confidence 0.8 is right about 80% of those predictions.
+      til_context: In Lesson 18, confidence-gated routing depends on meaningful scores. In Decision Lab 01, it appears when interpreting review referral rates.
+      example: If predictions with 0.95 confidence are right only 70% of the time, a 0.9 threshold will let many errors through without review.
+    related: [confidence-gated-routing, decision-threshold, human-review, escalation-rate]
+
+  - id: human-review
+    category: production
+    lesson_first_seen: "13"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Revisão humana
+      english_term: Human review (human-in-the-loop)
+      definition: Etapa em que uma pessoa confere, corrige ou aprova saídas do sistema antes que produzam efeito, geralmente para casos de baixa confiança ou alto risco.
+      til_context: Aparece com a taxa de abstenção na Aula 13 e com o escalonamento humano a partir da Aula 13C. No Decision Lab 01, é um mecanismo presente em todas as alternativas.
+      example: Documentos classificados com confiança abaixo de 0,7 vão para uma fila de revisão antes do encaminhamento.
+    en:
+      term: Human review
+      definition: Step in which a person checks, corrects, or approves system outputs before they take effect, usually for low-confidence or high-risk cases.
+      til_context: It appears with the abstention rate in Lesson 13 and with human escalation from Lesson 13C onward. In Decision Lab 01, it is a mechanism present in all alternatives.
+      example: Documents classified with confidence below 0.7 go to a review queue before routing.
+    related: [human-escalation, escalation-rate, abstention-rate, approval-gate, calibration]
+
+  - id: latency-p95
+    category: production
+    lesson_first_seen: "13"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Latência p95
+      english_term: p95 latency
+      definition: Tempo de resposta abaixo do qual ficam 95% das requisições. Mostra a experiência dos casos mais lentos, que a média esconde.
+      til_context: Na Aula 13, latência é um dos indicadores além das métricas de acerto. No Decision Lab 01, aparece como requisito de operação.
+      example: Se a p95 é 3 s, 1 em cada 20 requisições demora mais de 3 s, mesmo que a média seja 1 s.
+    en:
+      term: p95 latency
+      definition: Response time below which 95% of requests fall. It shows the experience of the slowest cases, which the average hides.
+      til_context: In Lesson 13, latency is one of the indicators beyond accuracy metrics. In Decision Lab 01, it appears as an operational requirement.
+      example: If p95 is 3 s, 1 in 20 requests takes longer than 3 s, even if the average is 1 s.
+    related: [cost-per-inference, trade-off, quality-gate]
+
+  - id: data-drift
+    category: production
+    lesson_first_seen: "13"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Drift
+      english_term: Data drift / concept drift
+      definition: Mudança, ao longo do tempo, na distribuição dos dados de entrada (data drift) ou na relação entre entrada e rótulo (concept drift), que pode degradar um modelo antes validado.
+      til_context: Citado na Aula 13 entre os riscos de operação. No Decision Lab 01, aparece entre as verificações que podem faltar no cenário.
+      example: Um novo formulário muda o vocabulário dos documentos e o classificador treinado no formato antigo passa a errar mais.
+    en:
+      term: Drift
+      definition: Change over time in the distribution of input data (data drift) or in the relationship between input and label (concept drift), which can degrade a previously validated model.
+      til_context: Mentioned in Lesson 13 among operational risks. In Decision Lab 01, it appears among the checks that may be missing in the scenario.
+      example: A new form changes the vocabulary of documents and the classifier trained on the old format starts making more errors.
+    related: [field-validation, workflow-observability, evidence]
+
+  - id: personal-data
+    category: production
+    lesson_first_seen: "17"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Dados pessoais
+      english_term: Personal data
+      definition: Informação relacionada a pessoa natural identificada ou identificável. No Brasil, seu tratamento é regulado pela LGPD e exige finalidade, base legal e controles de acesso.
+      til_context: A partir da Aula 17, ferramentas e efeitos colaterais exigem controles de autorização. No Decision Lab 01, aparece como restrição do cenário.
+      example: Enviar documentos com CPF a um serviço externo exige avaliar base legal, contrato e minimização dos dados.
+    en:
+      term: Personal data
+      definition: Information related to an identified or identifiable natural person. In Brazil, its processing is regulated by the LGPD and requires purpose, legal basis, and access controls.
+      til_context: From Lesson 17 onward, tools and side effects require authorization controls. In Decision Lab 01, it appears as a scenario constraint.
+      example: Sending documents containing CPF numbers to an external service requires assessing legal basis, contract, and data minimization.
+    related: [authorization, side-effect, approval-gate, evidence-governance]
+
+  - id: execution-trace
+    category: production
+    lesson_first_seen: "17"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Trace
+      english_term: Execution trace
+      definition: Registro ordenado dos passos de uma execução, como chamadas de modelo, ferramentas, entradas, saídas e decisões, usado para depurar e auditar.
+      til_context: Na Aula 17, faz parte da observabilidade de ferramentas. No Decision Lab 01, aparece na pergunta sobre o que traces e resumos demonstram.
+      example: O trace mostra que o agente consultou a ferramenta de cadastro antes de classificar, mas não prova que essa consulta melhorou a classificação.
+    en:
+      term: Trace
+      definition: Ordered record of the steps of an execution, such as model calls, tools, inputs, outputs, and decisions, used for debugging and auditing.
+      til_context: In Lesson 17, it is part of tool observability. In Decision Lab 01, it appears in the question about what traces and summaries demonstrate.
+      example: The trace shows the agent queried the registry tool before classifying, but does not prove that the query improved classification.
+    related: [tool-observability, workflow-observability, audit-trail, causal-attribution]
+
+  - id: audit-trail
+    category: production
+    lesson_first_seen: "17"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Trilha auditável
+      english_term: Audit trail
+      definition: Registro durável e verificável de quem decidiu, aprovou ou executou o quê, quando e com base em quê, permitindo reconstruir decisões depois.
+      til_context: Relaciona-se aos gates de aprovação da Aula 17 e à observabilidade de workflows da Aula 18. No Decision Lab 01, aparece em uma das mudanças hipotéticas.
+      example: Cada encaminhamento fica registrado com versão do modelo, score, revisor e horário da aprovação.
+    en:
+      term: Audit trail
+      definition: Durable, verifiable record of who decided, approved, or executed what, when, and on what basis, allowing decisions to be reconstructed later.
+      til_context: It relates to the approval gates in Lesson 17 and workflow observability in Lesson 18. In Decision Lab 01, it appears in one of the hypothetical changes.
+      example: Each routing is recorded with model version, score, reviewer, and approval time.
+    related: [execution-trace, approval-gate, workflow-observability, deterministic-workflow]
+
+  - id: causal-attribution
+    category: engineering
+    lesson_first_seen: "13C"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Atribuição causal
+      english_term: Causal attribution
+      definition: Afirmação de que um componente específico causou um resultado observado. Exige comparar condições que diferem apenas nesse componente; correlação entre presença do componente e resultado não basta.
+      til_context: Corresponde ao princípio 003 do catálogo TIL-EP-001. No Decision Lab 01, aparece ao comparar sistemas completos.
+      example: Se dois sistemas diferem no modelo e no limiar, uma diferença de recall não pode ser atribuída só ao modelo.
+    en:
+      term: Causal attribution
+      definition: Claim that a specific component caused an observed result. It requires comparing conditions that differ only in that component; correlation between the component's presence and the result is not enough.
+      til_context: It corresponds to principle 003 of the TIL-EP-001 catalog. In Decision Lab 01, it appears when comparing complete systems.
+      example: If two systems differ in model and threshold, a recall difference cannot be attributed to the model alone.
+    related: [ablation-study, execution-trace, evidence, experiment]
+
+  - id: ablation-study
+    category: engineering
+    lesson_first_seen: "21"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Estudo de ablação
+      english_term: Ablation study
+      definition: Experimento que remove ou substitui um componente de cada vez, mantendo o resto fixo, para medir a contribuição de cada um e de suas interações.
+      til_context: É a forma usual de separar efeitos de mecanismos em arquiteturas compostas. Relaciona-se à revisão de evidências da Aula 21 e ao catálogo TIL-EP-001. No Decision Lab 01, aparece na ideia de comparar componentes sob intervenções apropriadas.
+      example: Rodar o pipeline com e sem a ferramenta de consulta, com o mesmo classificador e o mesmo limiar, e comparar os resultados.
+    en:
+      term: Ablation study
+      definition: Experiment that removes or replaces one component at a time, keeping the rest fixed, to measure the contribution of each component and their interactions.
+      til_context: It is the usual way to separate mechanism effects in compound architectures. It relates to the Lesson 21 evidence review and the TIL-EP-001 catalog. In Decision Lab 01, it appears in the idea of comparing components under appropriate interventions.
+      example: Run the pipeline with and without the lookup tool, using the same classifier and threshold, and compare results.
+    related: [causal-attribution, baseline, experiment, compound-ai-system]
+
+  - id: incremental-benefit
+    category: engineering
+    lesson_first_seen: "13C"
+    appears_in: [Decision Lab 01]
+    pt-BR:
+      term: Benefício incremental
+      english_term: Incremental benefit
+      definition: Ganho que uma alternativa traz em relação a outra mais simples, já descontados os custos, riscos e esforços adicionais que ela exige.
+      til_context: Na Aula 13C, cada camada mais cara do roteamento precisa se justificar frente à anterior. No Decision Lab 01, aparece no guia curto e nos campos de análise.
+      example: Um reranker que sobe o recall@5 da busca em um ponto e triplica a latência pode ter benefício incremental pequeno ou negativo, conforme o uso.
+    en:
+      term: Incremental benefit
+      definition: Gain an alternative provides over a simpler one, net of the additional costs, risks, and effort it requires.
+      til_context: In Lesson 13C, each more expensive routing layer must justify itself against the previous one. In Decision Lab 01, it appears in the short guide and the analysis fields.
+      example: A reranker that raises search recall@5 by one point and triples latency may have a small or negative incremental benefit, depending on use.
+    related: [baseline, trade-off, cost-per-inference, utility-function]
