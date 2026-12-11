@@ -37,3 +37,12 @@
 O registro de princípios correlato é `docs/proposals/TIL-EP-001-engineering-principles.md` (proposta adiada até fechamento da Aula 21).
 
 **Conclusão:** gates técnicos headless confirmados; publicação Kaggle comunicada como COMPLETE; revisão pedagógica incorporada ao notebook. Este registro separa evidências diretamente verificadas de evidências reportadas pelo usuário.
+
+
+## Adendo de proveniência — 31/10/2026
+
+O conteúdo histórico acima, inclusive números, resultados e graus de confirmação, permanece integralmente preservado. O head e o run identificados em “Gates e proveniência” sustentam o contexto da verificação ali registrada; a expressão “conforme execução anterior” não identifica o artefato exato que produziu a série numérica. Não atribuir automaticamente esses valores ao run ou à versão Kaggle sem conferir as respectivas saídas.
+
+O [readiness gate](aula-21-readiness-gate.md) registra execução local de 06/10/2026 com valores diferentes e sem commit identificado. Esses registros podem corresponder a versões experimentais distintas; a causa específica das diferenças não foi estabelecida nesta revisão documental. Para uso no catálogo, este documento é a fonte declarada da série 6.0/8.5, 2.0/4.5 e 5.0/9.0, sem apagar a série do readiness ou alegar reprodução atual.
+
+Uma reconciliação posterior deve identificar documento/data, commit e artefato executado, cenário, célula (`l21-comparison-code` para o laboratório básico na fonte atual), fórmula e convenção de contagem. Células atuais não comprovam por si a proveniência histórica. Persistem a identificação da versão Kaggle e a inspeção independente de suas saídas. Nenhuma nova execução experimental foi realizada para este adendo.
