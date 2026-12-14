@@ -1735,3 +1735,227 @@ terms:
       example: The system pauses before a sensitive action, waits for human approval, and resumes from persisted state.
     related: [checkpoint, durable-execution, human-escalation]
 
+
+  - id: positive-class
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Classe positiva
+      english_term: Positive Class
+      definition: Classe que o modelo deve encontrar e em relação à qual se calculam precisão, recall e F1. "Positivo" indica o alvo da detecção, não algo bom.
+      til_context: Na Aula 13, definir a classe positiva é o primeiro passo do checklist, porque VP, FP, FN, VN e todas as métricas mudam de sentido quando ela muda.
+      example: Em um detector de fraude, a classe positiva é "fraude"; uma transação legítima é negativa.
+    en:
+      term: Positive Class
+      definition: The class the model is meant to find and against which precision, recall, and F1 are computed. "Positive" marks the detection target, not something good.
+      til_context: In Lesson 13, defining the positive class is the first checklist step, because TP, FP, FN, TN, and every metric change meaning when it changes.
+      example: In a fraud detector, the positive class is "fraud"; a legitimate transaction is negative.
+    related: [true-positive, false-positive, false-negative, precision, recall, confusion-matrix]
+
+  - id: true-positive
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Verdadeiro positivo
+      english_term: True Positive
+      definition: Caso positivo real que o modelo classificou corretamente como positivo (VP ou TP).
+      til_context: Na Aula 13, é a célula da matriz de confusão que significa "acertou o alvo" e o numerador da precisão e do recall.
+      example: Uma fraude real que o modelo sinalizou como fraude.
+    en:
+      term: True Positive
+      definition: A truly positive case correctly classified as positive (TP).
+      til_context: In Lesson 13, it is the confusion-matrix cell meaning "hit the target" and the numerator of precision and recall.
+      example: A real fraud that the model flagged as fraud.
+    related: [positive-class, confusion-matrix, precision, recall]
+
+  - id: true-negative
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Verdadeiro negativo
+      english_term: True Negative
+      definition: Caso negativo real que o modelo classificou corretamente como negativo (VN ou TN).
+      til_context: Na Aula 13, os verdadeiros negativos dominam a acurácia em bases desbalanceadas e são a base da especificidade.
+      example: Uma transação legítima liberada sem alerta.
+    en:
+      term: True Negative
+      definition: A truly negative case correctly classified as negative (TN).
+      til_context: In Lesson 13, true negatives dominate accuracy on imbalanced data and are the basis of specificity.
+      example: A legitimate transaction released without an alert.
+    related: [positive-class, confusion-matrix, specificity, accuracy]
+
+  - id: class-imbalance
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Desbalanceamento de classes
+      english_term: Class Imbalance
+      definition: Situação em que algumas classes têm muito mais exemplos do que outras na base avaliada.
+      til_context: 'Na Aula 13, o desbalanceamento explica a armadilha da acurácia: um modelo que sempre prevê a classe majoritária pode ter acurácia alta e recall zero na classe rara.'
+      example: 1.000 transações com 950 legítimas e 50 fraudes; prever "legítima" para tudo dá 95% de acurácia.
+    en:
+      term: Class Imbalance
+      definition: A situation in which some classes have far more examples than others in the evaluated data.
+      til_context: 'In Lesson 13, imbalance explains the accuracy trap: a model that always predicts the majority class can have high accuracy and zero recall on the rare class.'
+      example: 1,000 transactions with 950 legitimate and 50 fraudulent; predicting "legitimate" for all gives 95% accuracy.
+    related: [majority-class, minority-class, accuracy, balanced-accuracy, support]
+
+  - id: majority-class
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Classe majoritária
+      english_term: Majority Class
+      definition: Classe com o maior número de exemplos em uma base de dados.
+      til_context: Na Aula 13, a classe majoritária domina a acurácia, o weighted average e o micro average; por isso uma média alta pode esconder falhas nas classes pequenas.
+      example: As 950 transações legítimas em uma base com 50 fraudes.
+    en:
+      term: Majority Class
+      definition: The class with the largest number of examples in a dataset.
+      til_context: In Lesson 13, the majority class dominates accuracy, the weighted average, and the micro average, so a high average can hide failures in small classes.
+      example: The 950 legitimate transactions in a dataset with 50 frauds.
+    related: [minority-class, class-imbalance, accuracy, weighted-average, micro-average]
+
+  - id: minority-class
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Classe minoritária
+      english_term: Minority Class
+      definition: Classe com poucos exemplos em relação às demais; muitas vezes é justamente a classe que mais importa detectar.
+      til_context: Na Aula 13, a classe rara deve ser examinada com recall, análise por classe e macro average, e não apenas com acurácia.
+      example: As 50 fraudes em 1.000 transações, ou os 20 e-mails de phishing em 1.000 mensagens.
+    en:
+      term: Minority Class
+      definition: A class with few examples relative to the others; often the very class that matters most to detect.
+      til_context: In Lesson 13, the rare class should be examined with recall, per-class analysis, and the macro average, not with accuracy alone.
+      example: The 50 frauds among 1,000 transactions, or the 20 phishing emails among 1,000 messages.
+    related: [majority-class, class-imbalance, critical-class, recall, macro-average]
+
+  - id: critical-class
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Classe crítica
+      english_term: Critical Class
+      definition: Classe cujo erro de classificação tem o maior custo ou risco para a operação e que, por isso, precisa de metas e medições próprias.
+      til_context: Na Aula 13 e no Decision Lab 01, o recall da classe crítica é acompanhado separadamente, porque uma média agregada alta pode esconder falhas justamente onde o erro dói mais.
+      example: Em triagem de documentos, a categoria de documentos com risco jurídico, com meta de recall ≥ 0,93.
+    en:
+      term: Critical Class
+      definition: The class whose misclassification carries the highest cost or risk for the operation and therefore needs its own targets and measurements.
+      til_context: In Lesson 13 and Decision Lab 01, critical-class recall is tracked separately, because a high aggregate average can hide failures exactly where errors hurt most.
+      example: In document triage, the category of documents with legal risk, with a recall target ≥ 0.93.
+    related: [minority-class, recall, macro-average, asymmetric-error-cost]
+
+  - id: micro-average
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Micro average
+      english_term: Micro Average
+      definition: Agregação que soma VP, FP e FN de todas as classes antes de calcular a métrica, de modo que cada decisão individual tem o mesmo peso.
+      til_context: Na Aula 13, o micro average tende a ser dominado pela classe majoritária. Em classificação multiclasse com um rótulo por item, o micro-F1 é igual à acurácia.
+      example: Com 900 documentos comuns e 20 críticos, o micro-F1 reflete quase só o desempenho nos documentos comuns.
+    en:
+      term: Micro Average
+      definition: An aggregation that sums TP, FP, and FN across all classes before computing the metric, so every individual decision has the same weight.
+      til_context: In Lesson 13, the micro average tends to be dominated by the majority class. In single-label multiclass classification, micro-F1 equals accuracy.
+      example: With 900 common documents and 20 critical ones, micro-F1 reflects almost only the performance on common documents.
+    related: [macro-average, weighted-average, majority-class, accuracy]
+
+  - id: expected-error-cost
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Custo esperado do erro
+      english_term: Expected Error Cost
+      definition: Estimativa do custo total de um conjunto de decisões, obtida multiplicando cada tipo de erro pelo seu custo e somando custos operacionais como revisão humana e inferência.
+      til_context: Na Aula 13, custo_total = FP × custo_FP + FN × custo_FN + custo operacional. É o critério para escolher threshold e modelo quando os erros têm pesos diferentes.
+      example: Com FP a R$ 30 e FN a R$ 500, um corte com 0 FP e 2 FN custa R$ 1.000, e um corte com 3 FP e 0 FN custa R$ 90.
+    en:
+      term: Expected Error Cost
+      definition: An estimate of the total cost of a set of decisions, obtained by multiplying each error type by its cost and adding operational costs such as human review and inference.
+      til_context: In Lesson 13, total_cost = FP × cost_FP + FN × cost_FN + operational cost. It is the criterion for choosing a threshold and a model when errors carry different weights.
+      example: With FP at R$ 30 and FN at R$ 500, a cut-off with 0 FP and 2 FN costs R$ 1,000, while one with 3 FP and 0 FN costs R$ 90.
+    related: [false-positive, false-negative, decision-threshold, didactic-proxy, trade-off]
+
+  - id: technical-metric
+    category: evaluation
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Métrica técnica
+      english_term: Technical Metric
+      definition: Medida da qualidade preditiva de um modelo, calculada em uma base rotulada, de forma reprodutível e comparável entre modelos.
+      til_context: Na Aula 13, a métrica técnica responde "o modelo é bom?". É o primeiro elo da cadeia métrica técnica → sinal operacional → indicador de negócio, e sozinha não prova que a operação melhorou.
+      example: Recall de 0,82 medido offline em um conjunto de teste de fraudes.
+    en:
+      term: Technical Metric
+      definition: A measure of a model's predictive quality, computed on labeled data in a reproducible way that allows comparison between models.
+      til_context: In Lesson 13, a technical metric answers "is the model good?". It is the first link in the chain technical metric → operational signal → business indicator, and on its own it does not prove that operations improved.
+      example: A recall of 0.82 measured offline on a fraud test set.
+    related: [operational-signal, operational-indicator, business-indicator, precision, recall, f1-score]
+
+  - id: operational-signal
+    category: production
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Sinal operacional
+      english_term: Operational Signal
+      definition: Medida observada em produção que mostra como o modelo afeta o trabalho da equipe e o funcionamento do sistema.
+      til_context: Na Aula 13, é o elo intermediário entre a métrica técnica e o indicador de negócio, ou seja, o que a equipe enxerga no dia a dia.
+      example: 240 alertas por dia, tempo médio de revisão por alerta ou taxa de alarmes falsos na fila.
+    en:
+      term: Operational Signal
+      definition: A measure observed in production that shows how the model affects the team's work and the system's functioning.
+      til_context: In Lesson 13, it is the middle link between the technical metric and the business indicator, that is, what the team sees day to day.
+      example: 240 alerts per day, average review time per alert, or false-alarm rate in the queue.
+    related: [technical-metric, operational-indicator, business-indicator, latency-p95, throughput]
+
+  - id: operational-indicator
+    category: production
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Indicador operacional
+      english_term: Operational Indicator
+      definition: Indicador acompanhado em produção, com meta e responsável, que mostra se o sistema funciona dentro dos requisitos de operação, como latência, throughput, cobertura, abstenção, custo e estabilidade.
+      til_context: 'Na Aula 13, a mensagem é "modelo bom no laboratório ≠ sistema bom em produção": um modelo com bom F1 pode ser inviável por latência, custo ou taxa de abstenção.'
+      example: Latência p95 ≤ 4 s, taxa de abstenção ≤ 5% e custo por 10 mil casos ≤ R$ 500.
+    en:
+      term: Operational Indicator
+      definition: An indicator tracked in production, with a target and an owner, that shows whether the system works within operational requirements such as latency, throughput, coverage, abstention, cost, and stability.
+      til_context: 'In Lesson 13, the message is "a good model in the lab ≠ a good system in production": a model with a good F1 may be unviable because of latency, cost, or abstention rate.'
+      example: p95 latency ≤ 4 s, abstention rate ≤ 5%, and cost per 10k cases ≤ R$ 500.
+    related: [technical-metric, operational-signal, business-indicator, abstention-rate, throughput]
+
+  - id: business-indicator
+    category: production
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Indicador de negócio
+      english_term: Business Indicator
+      definition: Indicador que mede o resultado que a organização busca com o sistema, com dono e meta definidos.
+      til_context: Na Aula 13, é o último elo da cadeia e responde "a operação melhorou?". O valor de um modelo aparece quando ele muda um indicador de negócio.
+      example: Perdas por fraude evitadas por mês, número de reclamações ou custo por caso atendido.
+    en:
+      term: Business Indicator
+      definition: An indicator that measures the outcome the organization seeks from the system, with a defined owner and target.
+      til_context: In Lesson 13, it is the last link in the chain and answers "did operations improve?". A model's value shows when it moves a business indicator.
+      example: Fraud losses avoided per month, number of complaints, or cost per handled case.
+    related: [technical-metric, operational-signal, operational-indicator, expected-error-cost]
+
+  - id: throughput
+    category: production
+    lesson_first_seen: "13"
+    pt-BR:
+      term: Throughput
+      english_term: Throughput
+      definition: Quantidade de itens que o sistema consegue processar por unidade de tempo.
+      til_context: 'Na Aula 13, o throughput aparece ao lado da latência como indicador operacional: um modelo preciso pode não dar conta do volume real.'
+      example: 500 documentos classificados por minuto.
+    en:
+      term: Throughput
+      definition: The number of items a system can process per unit of time.
+      til_context: 'In Lesson 13, throughput appears alongside latency as an operational indicator: an accurate model may not keep up with the real volume.'
+      example: 500 documents classified per minute.
+    related: [operational-indicator, latency-p95, cost-per-inference]

@@ -2329,3 +2329,171 @@ Padrão em que uma execução é pausada de forma controlada, preserva contexto 
 **Exemplo:** O sistema pausa antes de uma ação sensível, aguarda aprovação humana e retoma do estado persistido.
 
 **Primeira aula:** 22
+
+## Classe positiva
+
+**English:** Positive Class
+
+Classe que o modelo deve encontrar e em relação à qual se calculam precisão, recall e F1. "Positivo" indica o alvo da detecção, não algo bom.
+
+**No TIL:** Na Aula 13, definir a classe positiva é o primeiro passo do checklist, porque VP, FP, FN, VN e todas as métricas mudam de sentido quando ela muda.
+
+**Exemplo:** Em um detector de fraude, a classe positiva é "fraude"; uma transação legítima é negativa.
+
+**Primeira aula:** 13
+
+## Verdadeiro positivo
+
+**English:** True Positive
+
+Caso positivo real que o modelo classificou corretamente como positivo (VP ou TP).
+
+**No TIL:** Na Aula 13, é a célula da matriz de confusão que significa "acertou o alvo" e o numerador da precisão e do recall.
+
+**Exemplo:** Uma fraude real que o modelo sinalizou como fraude.
+
+**Primeira aula:** 13
+
+## Verdadeiro negativo
+
+**English:** True Negative
+
+Caso negativo real que o modelo classificou corretamente como negativo (VN ou TN).
+
+**No TIL:** Na Aula 13, os verdadeiros negativos dominam a acurácia em bases desbalanceadas e são a base da especificidade.
+
+**Exemplo:** Uma transação legítima liberada sem alerta.
+
+**Primeira aula:** 13
+
+## Desbalanceamento de classes
+
+**English:** Class Imbalance
+
+Situação em que algumas classes têm muito mais exemplos do que outras na base avaliada.
+
+**No TIL:** Na Aula 13, o desbalanceamento explica a armadilha da acurácia: um modelo que sempre prevê a classe majoritária pode ter acurácia alta e recall zero na classe rara.
+
+**Exemplo:** 1.000 transações com 950 legítimas e 50 fraudes; prever "legítima" para tudo dá 95% de acurácia.
+
+**Primeira aula:** 13
+
+## Classe majoritária
+
+**English:** Majority Class
+
+Classe com o maior número de exemplos em uma base de dados.
+
+**No TIL:** Na Aula 13, a classe majoritária domina a acurácia, o weighted average e o micro average; por isso uma média alta pode esconder falhas nas classes pequenas.
+
+**Exemplo:** As 950 transações legítimas em uma base com 50 fraudes.
+
+**Primeira aula:** 13
+
+## Classe minoritária
+
+**English:** Minority Class
+
+Classe com poucos exemplos em relação às demais; muitas vezes é justamente a classe que mais importa detectar.
+
+**No TIL:** Na Aula 13, a classe rara deve ser examinada com recall, análise por classe e macro average, e não apenas com acurácia.
+
+**Exemplo:** As 50 fraudes em 1.000 transações, ou os 20 e-mails de phishing em 1.000 mensagens.
+
+**Primeira aula:** 13
+
+## Classe crítica
+
+**English:** Critical Class
+
+Classe cujo erro de classificação tem o maior custo ou risco para a operação e que, por isso, precisa de metas e medições próprias.
+
+**No TIL:** Na Aula 13 e no Decision Lab 01, o recall da classe crítica é acompanhado separadamente, porque uma média agregada alta pode esconder falhas justamente onde o erro dói mais.
+
+**Exemplo:** Em triagem de documentos, a categoria de documentos com risco jurídico, com meta de recall ≥ 0,93.
+
+**Primeira aula:** 13
+
+## Micro average
+
+**English:** Micro Average
+
+Agregação que soma VP, FP e FN de todas as classes antes de calcular a métrica, de modo que cada decisão individual tem o mesmo peso.
+
+**No TIL:** Na Aula 13, o micro average tende a ser dominado pela classe majoritária. Em classificação multiclasse com um rótulo por item, o micro-F1 é igual à acurácia.
+
+**Exemplo:** Com 900 documentos comuns e 20 críticos, o micro-F1 reflete quase só o desempenho nos documentos comuns.
+
+**Primeira aula:** 13
+
+## Custo esperado do erro
+
+**English:** Expected Error Cost
+
+Estimativa do custo total de um conjunto de decisões, obtida multiplicando cada tipo de erro pelo seu custo e somando custos operacionais como revisão humana e inferência.
+
+**No TIL:** Na Aula 13, custo_total = FP × custo_FP + FN × custo_FN + custo operacional. É o critério para escolher threshold e modelo quando os erros têm pesos diferentes.
+
+**Exemplo:** Com FP a R$ 30 e FN a R$ 500, um corte com 0 FP e 2 FN custa R$ 1.000, e um corte com 3 FP e 0 FN custa R$ 90.
+
+**Primeira aula:** 13
+
+## Métrica técnica
+
+**English:** Technical Metric
+
+Medida da qualidade preditiva de um modelo, calculada em uma base rotulada, de forma reprodutível e comparável entre modelos.
+
+**No TIL:** Na Aula 13, a métrica técnica responde "o modelo é bom?". É o primeiro elo da cadeia métrica técnica → sinal operacional → indicador de negócio, e sozinha não prova que a operação melhorou.
+
+**Exemplo:** Recall de 0,82 medido offline em um conjunto de teste de fraudes.
+
+**Primeira aula:** 13
+
+## Sinal operacional
+
+**English:** Operational Signal
+
+Medida observada em produção que mostra como o modelo afeta o trabalho da equipe e o funcionamento do sistema.
+
+**No TIL:** Na Aula 13, é o elo intermediário entre a métrica técnica e o indicador de negócio, ou seja, o que a equipe enxerga no dia a dia.
+
+**Exemplo:** 240 alertas por dia, tempo médio de revisão por alerta ou taxa de alarmes falsos na fila.
+
+**Primeira aula:** 13
+
+## Indicador operacional
+
+**English:** Operational Indicator
+
+Indicador acompanhado em produção, com meta e responsável, que mostra se o sistema funciona dentro dos requisitos de operação, como latência, throughput, cobertura, abstenção, custo e estabilidade.
+
+**No TIL:** Na Aula 13, a mensagem é "modelo bom no laboratório ≠ sistema bom em produção": um modelo com bom F1 pode ser inviável por latência, custo ou taxa de abstenção.
+
+**Exemplo:** Latência p95 ≤ 4 s, taxa de abstenção ≤ 5% e custo por 10 mil casos ≤ R$ 500.
+
+**Primeira aula:** 13
+
+## Indicador de negócio
+
+**English:** Business Indicator
+
+Indicador que mede o resultado que a organização busca com o sistema, com dono e meta definidos.
+
+**No TIL:** Na Aula 13, é o último elo da cadeia e responde "a operação melhorou?". O valor de um modelo aparece quando ele muda um indicador de negócio.
+
+**Exemplo:** Perdas por fraude evitadas por mês, número de reclamações ou custo por caso atendido.
+
+**Primeira aula:** 13
+
+## Throughput
+
+**English:** Throughput
+
+Quantidade de itens que o sistema consegue processar por unidade de tempo.
+
+**No TIL:** Na Aula 13, o throughput aparece ao lado da latência como indicador operacional: um modelo preciso pode não dar conta do volume real.
+
+**Exemplo:** 500 documentos classificados por minuto.
+
+**Primeira aula:** 13
