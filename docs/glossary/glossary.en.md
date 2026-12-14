@@ -1941,3 +1941,143 @@ Pattern in which execution pauses in a controlled way, preserves context and sta
 **Example:** The system pauses before a sensitive action, waits for human approval, and resumes from persisted state.
 
 **First lesson:** 22
+
+## Positive Class
+
+The class the model is meant to find and against which precision, recall, and F1 are computed. "Positive" marks the detection target, not something good.
+
+**In TIL:** In Lesson 13, defining the positive class is the first checklist step, because TP, FP, FN, TN, and every metric change meaning when it changes.
+
+**Example:** In a fraud detector, the positive class is "fraud"; a legitimate transaction is negative.
+
+**First lesson:** 13
+
+## True Positive
+
+A truly positive case correctly classified as positive (TP).
+
+**In TIL:** In Lesson 13, it is the confusion-matrix cell meaning "hit the target" and the numerator of precision and recall.
+
+**Example:** A real fraud that the model flagged as fraud.
+
+**First lesson:** 13
+
+## True Negative
+
+A truly negative case correctly classified as negative (TN).
+
+**In TIL:** In Lesson 13, true negatives dominate accuracy on imbalanced data and are the basis of specificity.
+
+**Example:** A legitimate transaction released without an alert.
+
+**First lesson:** 13
+
+## Class Imbalance
+
+A situation in which some classes have far more examples than others in the evaluated data.
+
+**In TIL:** In Lesson 13, imbalance explains the accuracy trap: a model that always predicts the majority class can have high accuracy and zero recall on the rare class.
+
+**Example:** 1,000 transactions with 950 legitimate and 50 fraudulent; predicting "legitimate" for all gives 95% accuracy.
+
+**First lesson:** 13
+
+## Majority Class
+
+The class with the largest number of examples in a dataset.
+
+**In TIL:** In Lesson 13, the majority class dominates accuracy, the weighted average, and the micro average, so a high average can hide failures in small classes.
+
+**Example:** The 950 legitimate transactions in a dataset with 50 frauds.
+
+**First lesson:** 13
+
+## Minority Class
+
+A class with few examples relative to the others; often the very class that matters most to detect.
+
+**In TIL:** In Lesson 13, the rare class should be examined with recall, per-class analysis, and the macro average, not with accuracy alone.
+
+**Example:** The 50 frauds among 1,000 transactions, or the 20 phishing emails among 1,000 messages.
+
+**First lesson:** 13
+
+## Critical Class
+
+The class whose misclassification carries the highest cost or risk for the operation and therefore needs its own targets and measurements.
+
+**In TIL:** In Lesson 13 and Decision Lab 01, critical-class recall is tracked separately, because a high aggregate average can hide failures exactly where errors hurt most.
+
+**Example:** In document triage, the category of documents with legal risk, with a recall target ≥ 0.93.
+
+**First lesson:** 13
+
+## Micro Average
+
+An aggregation that sums TP, FP, and FN across all classes before computing the metric, so every individual decision has the same weight.
+
+**In TIL:** In Lesson 13, the micro average tends to be dominated by the majority class. In single-label multiclass classification, micro-F1 equals accuracy.
+
+**Example:** With 900 common documents and 20 critical ones, micro-F1 reflects almost only the performance on common documents.
+
+**First lesson:** 13
+
+## Expected Error Cost
+
+An estimate of the total cost of a set of decisions, obtained by multiplying each error type by its cost and adding operational costs such as human review and inference.
+
+**In TIL:** In Lesson 13, total_cost = FP × cost_FP + FN × cost_FN + operational cost. It is the criterion for choosing a threshold and a model when errors carry different weights.
+
+**Example:** With FP at R$ 30 and FN at R$ 500, a cut-off with 0 FP and 2 FN costs R$ 1,000, while one with 3 FP and 0 FN costs R$ 90.
+
+**First lesson:** 13
+
+## Technical Metric
+
+A measure of a model's predictive quality, computed on labeled data in a reproducible way that allows comparison between models.
+
+**In TIL:** In Lesson 13, a technical metric answers "is the model good?". It is the first link in the chain technical metric → operational signal → business indicator, and on its own it does not prove that operations improved.
+
+**Example:** A recall of 0.82 measured offline on a fraud test set.
+
+**First lesson:** 13
+
+## Operational Signal
+
+A measure observed in production that shows how the model affects the team's work and the system's functioning.
+
+**In TIL:** In Lesson 13, it is the middle link between the technical metric and the business indicator, that is, what the team sees day to day.
+
+**Example:** 240 alerts per day, average review time per alert, or false-alarm rate in the queue.
+
+**First lesson:** 13
+
+## Operational Indicator
+
+An indicator tracked in production, with a target and an owner, that shows whether the system works within operational requirements such as latency, throughput, coverage, abstention, cost, and stability.
+
+**In TIL:** In Lesson 13, the message is "a good model in the lab ≠ a good system in production": a model with a good F1 may be unviable because of latency, cost, or abstention rate.
+
+**Example:** p95 latency ≤ 4 s, abstention rate ≤ 5%, and cost per 10k cases ≤ R$ 500.
+
+**First lesson:** 13
+
+## Business Indicator
+
+An indicator that measures the outcome the organization seeks from the system, with a defined owner and target.
+
+**In TIL:** In Lesson 13, it is the last link in the chain and answers "did operations improve?". A model's value shows when it moves a business indicator.
+
+**Example:** Fraud losses avoided per month, number of complaints, or cost per handled case.
+
+**First lesson:** 13
+
+## Throughput
+
+The number of items a system can process per unit of time.
+
+**In TIL:** In Lesson 13, throughput appears alongside latency as an operational indicator: an accurate model may not keep up with the real volume.
+
+**Example:** 500 documents classified per minute.
+
+**First lesson:** 13
